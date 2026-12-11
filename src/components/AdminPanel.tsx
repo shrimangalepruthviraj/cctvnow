@@ -129,6 +129,8 @@ export function AdminPanel({
     });
     if (res.ok) {
       setNotice(`Simulated live customer visit ${res.requestId} in ${randomArea}.`);
+    } else if (res.error) {
+      setNotice(res.error);
     }
   };
 
@@ -136,11 +138,11 @@ export function AdminPanel({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-violet-300">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">
             <LayoutDashboard className="h-3 w-3" />
             ADMIN CONTROL PANEL
           </span>
-          <h2 className="mt-1 text-lg font-bold text-white">
+          <h2 className="mt-1 text-lg font-bold text-slate-900">
             Live Operations, Dispatch & Payouts
           </h2>
         </div>
@@ -149,7 +151,7 @@ export function AdminPanel({
           <button
             type="button"
             onClick={() => void handleSimulateOrder()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/20"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
           >
             <Activity className="h-3.5 w-3.5" />
             Simulate Customer Ping
@@ -157,7 +159,7 @@ export function AdminPanel({
           <button
             type="button"
             onClick={() => void onResetDemo()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Reset Demo
@@ -166,71 +168,71 @@ export function AdminPanel({
       </div>
 
       {notice && (
-        <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-200">
+        <div className="rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-medium text-sky-800">
           {notice}
         </div>
       )}
 
       {/* KPI Grid */}
       <div className={`grid gap-3 ${compact ? 'grid-cols-2' : 'grid-cols-2 lg:grid-cols-4'}`}>
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-3.5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
             <span>Total Requests</span>
-            <Activity className="h-4 w-4 text-cyan-400" />
+            <Activity className="h-4 w-4 text-sky-600" />
           </div>
-          <div className="mt-1.5 text-2xl font-extrabold text-white">
+          <div className="mt-1.5 text-2xl font-extrabold text-slate-900">
             {stats.total}
           </div>
-          <div className="text-[11px] text-amber-300">
+          <div className="text-[11px] font-medium text-amber-700">
             {stats.searching} waiting pickup • {stats.active} active
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-3.5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
             <span>Online Technicians</span>
-            <Users className="h-4 w-4 text-emerald-400" />
+            <Users className="h-4 w-4 text-emerald-600" />
           </div>
-          <div className="mt-1.5 text-2xl font-extrabold text-white">
+          <div className="mt-1.5 text-2xl font-extrabold text-slate-900">
             {stats.onlineTechs}{' '}
             <span className="text-sm font-medium text-slate-400">
               / {snapshot.technicians.length}
             </span>
           </div>
-          <div className="text-[11px] text-slate-400">
+          <div className="text-[11px] text-slate-500">
             Across {snapshot.config.areas.length} service areas
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-3.5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
             <span>Completed Visits</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           </div>
-          <div className="mt-1.5 text-2xl font-extrabold text-white">
+          <div className="mt-1.5 text-2xl font-extrabold text-slate-900">
             {stats.completed}
           </div>
-          <div className="text-[11px] text-slate-400">OTP verified site visits</div>
+          <div className="text-[11px] text-slate-500">OTP verified site visits</div>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-3.5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
             <span>Visit Payouts Settled</span>
-            <IndianRupee className="h-4 w-4 text-emerald-400" />
+            <IndianRupee className="h-4 w-4 text-emerald-600" />
           </div>
-          <div className="mt-1.5 text-2xl font-extrabold text-emerald-400">
+          <div className="mt-1.5 text-2xl font-extrabold text-emerald-600">
             {formatCurrency(stats.visitRevenue)}
           </div>
-          <div className="text-[11px] text-slate-400">
+          <div className="text-[11px] text-slate-500">
             @{formatCurrency(snapshot.config.visitFee)} per visit
           </div>
         </div>
       </div>
 
       {/* Live Order Dispatch Table */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 space-y-3">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-white">Live Order Dispatch Feed</h3>
+          <h3 className="text-sm font-bold text-slate-900">Live Order Dispatch Feed</h3>
           <div className="flex flex-wrap gap-1">
             {(['all', 'searching', 'active', 'completed'] as const).map((tab) => (
               <button
@@ -239,8 +241,8 @@ export function AdminPanel({
                 onClick={() => setFilter(tab)}
                 className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold capitalize ${
                   filter === tab
-                    ? 'bg-violet-500 text-white'
-                    : 'bg-slate-950 text-slate-400 hover:text-white'
+                    ? 'bg-indigo-600 text-white'
+                    : 'bg-slate-100 text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {tab}
@@ -251,18 +253,18 @@ export function AdminPanel({
 
         <div className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
           {filteredRequests.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-800 p-4 text-center text-xs text-slate-500">
+            <div className="rounded-xl border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500">
               No requests in this filter.
             </div>
           ) : (
             filteredRequests.map((req) => (
               <div
                 key={req.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-slate-300">
+                    <span className="font-mono text-xs font-bold text-slate-700">
                       {req.id}
                     </span>
                     <span
@@ -276,13 +278,13 @@ export function AdminPanel({
                       {formatRelativeTime(req.createdAt)}
                     </span>
                   </div>
-                  <div className="mt-1 text-xs font-semibold text-white">
+                  <div className="mt-1 text-xs font-semibold text-slate-900">
                     {req.customerName} • {req.area} •{' '}
-                    <span className="text-slate-300 font-normal">
+                    <span className="text-slate-600 font-normal">
                       {getServiceLabel(req.serviceCategory)}
                     </span>
                   </div>
-                  <div className="mt-0.5 text-[11px] text-slate-400">
+                  <div className="mt-0.5 text-[11px] text-slate-500">
                     {req.assignedTechnicianName
                       ? `Assigned: ${req.assignedTechnicianName} • OTP: ${req.otp}`
                       : `Broadcasted to ${req.notifiedTechnicianIds.length} online tech(s) in ${req.area}`}
@@ -290,14 +292,14 @@ export function AdminPanel({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-emerald-400">
+                  <span className="text-xs font-bold text-emerald-700">
                     {formatCurrency(req.visitFee)}
                   </span>
                   {req.status === 'searching' && (
                     <button
                       type="button"
                       onClick={() => void onCancelBooking(req.id)}
-                      className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2 py-1 text-[10px] font-semibold text-rose-300 hover:bg-rose-500/20"
+                      className="rounded-lg border border-rose-200 bg-white px-2 py-1 text-[10px] font-semibold text-rose-600 hover:bg-rose-50"
                     >
                       Cancel
                     </button>
@@ -312,16 +314,16 @@ export function AdminPanel({
       {/* Technician Fleet + Settings */}
       {!compact && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <div className="lg:col-span-2 rounded-2xl border border-slate-800 bg-slate-900/90 p-4 space-y-3">
+          <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="flex items-center gap-2 text-sm font-bold text-white">
-                <Wrench className="h-4 w-4 text-cyan-400" />
+              <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                <Wrench className="h-4 w-4 text-sky-600" />
                 Technician Fleet & Area Coverage
               </h3>
               <button
                 type="button"
                 onClick={() => setShowAddTech((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-xl bg-cyan-500 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-cyan-400"
+                className="inline-flex items-center gap-1 rounded-xl bg-sky-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-sky-700"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add Technician
@@ -331,7 +333,7 @@ export function AdminPanel({
             {showAddTech && (
               <form
                 onSubmit={handleAddTech}
-                className="grid grid-cols-1 gap-2 rounded-xl border border-cyan-500/30 bg-slate-950 p-3 sm:grid-cols-2"
+                className="grid grid-cols-1 gap-2 rounded-xl border border-sky-200 bg-sky-50/50 p-3 sm:grid-cols-2"
               >
                 <input
                   type="text"
@@ -339,7 +341,7 @@ export function AdminPanel({
                   value={techName}
                   onChange={(e) => setTechName(e.target.value)}
                   placeholder="Technician Full Name"
-                  className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white outline-none focus:border-cyan-400"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-sky-500"
                 />
                 <input
                   type="tel"
@@ -347,12 +349,12 @@ export function AdminPanel({
                   value={techPhone}
                   onChange={(e) => setTechPhone(e.target.value)}
                   placeholder="Phone Number"
-                  className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white outline-none focus:border-cyan-400"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-sky-500"
                 />
                 <select
                   value={techArea}
                   onChange={(e) => setTechArea(e.target.value)}
-                  className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white outline-none focus:border-cyan-400"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-sky-500"
                 >
                   {snapshot.config.areas.map((a) => (
                     <option key={a} value={a}>
@@ -365,19 +367,19 @@ export function AdminPanel({
                   value={techSpecialty}
                   onChange={(e) => setTechSpecialty(e.target.value)}
                   placeholder="Specialty (e.g. Hikvision IP)"
-                  className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white outline-none focus:border-cyan-400"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-sky-500"
                 />
                 <div className="sm:col-span-2 flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setShowAddTech(false)}
-                    className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-300"
+                    className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-700"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="rounded-lg bg-emerald-500 px-4 py-1.5 text-xs font-bold text-slate-950"
+                    className="rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white"
                   >
                     Save & Activate
                   </button>
@@ -389,14 +391,14 @@ export function AdminPanel({
               {snapshot.technicians.map((tech) => (
                 <div
                   key={tech.id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3"
                 >
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-white">
+                      <span className="text-xs font-bold text-slate-900">
                         {tech.name}
                       </span>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-slate-500">
                         {tech.phone}
                       </span>
                     </div>
@@ -404,7 +406,7 @@ export function AdminPanel({
                       {tech.areas.map((a) => (
                         <span
                           key={a}
-                          className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300"
+                          className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-700"
                         >
                           {a}
                         </span>
@@ -414,10 +416,10 @@ export function AdminPanel({
 
                   <div className="flex items-center gap-3">
                     <div className="text-right">
-                      <div className="text-xs font-bold text-emerald-400">
+                      <div className="text-xs font-bold text-emerald-600">
                         {formatCurrency(tech.walletBalance)}
                       </div>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-[10px] text-slate-500">
                         {tech.completedVisits} visits
                       </div>
                     </div>
@@ -427,8 +429,8 @@ export function AdminPanel({
                       onClick={() => void onToggleTechnician(tech.id)}
                       className={`rounded-lg px-2.5 py-1 text-[11px] font-bold ${
                         tech.isOnline
-                          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                          : 'bg-slate-800 text-slate-400 border border-slate-700'
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          : 'bg-slate-100 text-slate-600 border border-slate-200'
                       }`}
                     >
                       {tech.isOnline ? 'Online' : 'Offline'}
@@ -440,17 +442,17 @@ export function AdminPanel({
           </div>
 
           {/* Visit Fee Configuration */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 space-y-3">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-white">
-              <Settings className="h-4 w-4 text-violet-400" />
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
+              <Settings className="h-4 w-4 text-indigo-600" />
               Visit Pricing Controls
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600">
               Set the flat technician visit payout credited upon OTP-verified site
               completion.
             </p>
             <div className="space-y-2">
-              <label className="block text-xs font-medium text-slate-300">
+              <label className="block text-xs font-semibold text-slate-700">
                 Standard Visit Fee (₹)
               </label>
               <div className="flex gap-2">
@@ -460,7 +462,7 @@ export function AdminPanel({
                   max={5000}
                   value={feeInput}
                   onChange={(e) => setFeeInput(e.target.value)}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm font-bold text-white outline-none focus:border-violet-400"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900 outline-none focus:border-indigo-500"
                 />
                 <button
                   type="button"
@@ -471,16 +473,16 @@ export function AdminPanel({
                       setNotice(`Visit fee updated to ${formatCurrency(num)}.`);
                     }
                   }}
-                  className="rounded-xl bg-violet-500 px-4 py-2 text-xs font-bold text-white hover:bg-violet-400"
+                  className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700"
                 >
                   Update
                 </button>
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3 text-xs text-slate-400 space-y-1">
-              <div className="flex items-center gap-1.5 font-semibold text-slate-200">
-                <ShieldAlert className="h-3.5 w-3.5 text-amber-400" />
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600 space-y-1">
+              <div className="flex items-center gap-1.5 font-semibold text-slate-900">
+                <ShieldAlert className="h-3.5 w-3.5 text-amber-500" />
                 Dispatch Rule Active
               </div>
               <p>

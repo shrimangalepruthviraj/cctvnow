@@ -25,32 +25,32 @@ export const STATUS_META: Record<
 > = {
   searching: {
     label: 'Finding Technician',
-    badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-    dotClass: 'bg-amber-400',
+    badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+    dotClass: 'bg-amber-500',
   },
   accepted: {
     label: 'Technician Assigned',
-    badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-    dotClass: 'bg-sky-400',
+    badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+    dotClass: 'bg-sky-500',
   },
   on_the_way: {
     label: 'On the Way',
-    badgeClass: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
-    dotClass: 'bg-indigo-400',
+    badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    dotClass: 'bg-indigo-500',
   },
   arrived: {
     label: 'Arrived at Site',
-    badgeClass: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
-    dotClass: 'bg-violet-400',
+    badgeClass: 'bg-violet-50 text-violet-700 border-violet-200',
+    dotClass: 'bg-violet-500',
   },
   completed: {
     label: 'Visit Completed',
-    badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-    dotClass: 'bg-emerald-400',
+    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    dotClass: 'bg-emerald-500',
   },
   cancelled: {
     label: 'Cancelled',
-    badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-    dotClass: 'bg-rose-400',
+    badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+    dotClass: 'bg-rose-500',
   },
 };

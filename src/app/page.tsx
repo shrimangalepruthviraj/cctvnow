@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   IndianRupee,
   LayoutDashboard,
+  Lock,
   Radio,
   ShieldCheck,
   Smartphone,
@@ -15,10 +16,13 @@ import {
 } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { formatCurrency } from '@/lib/format';
+import { useAuthSession } from '@/lib/use-auth';
 import { useCCTVStore } from '@/lib/use-cctv-store';
 
 export default function HomePage() {
   const { snapshot } = useCCTVStore();
+  const { session, logout } = useAuthSession();
+
   const onlineTechCount = snapshot.technicians.filter((t) => t.isOnline).length;
   const searchingCount = snapshot.requests.filter(
     (r) => r.status === 'searching'
@@ -27,67 +31,85 @@ export default function HomePage() {
     (r) => r.status === 'completed'
   ).length;
 
+  const customerHref =
+    session?.role === 'customer' || session?.role === 'admin'
+      ? '/customer'
+      : '/login?role=customer';
+  const techHref =
+    session?.role === 'technician' || session?.role === 'admin'
+      ? '/technician'
+      : '/login?role=technician';
+  const adminHref =
+    session?.role === 'admin' ? '/admin' : '/login?role=admin';
+  const demoHref =
+    session?.role === 'admin' ? '/demo' : '/login?role=admin';
+
   return (
-    <div className="min-h-screen bg-[#070b14]">
+    <div className="min-h-screen bg-slate-50">
       <Navbar
+        session={session}
+        onLogout={logout}
         onlineTechCount={onlineTechCount}
         searchingCount={searchingCount}
         visitFee={snapshot.config.visitFee}
       />
 
       <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
-        {/* Hero */}
-        <section className="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 via-[#0c1424] to-[#07131e] p-6 sm:p-10">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl" />
+        {/* Bright Clean Hero */}
+        <section className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-emerald-100/70 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-sky-100/70 blur-3xl" />
 
           <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
                 <Zap className="h-3.5 w-3.5" />
-                Live Interactive Demo • Ola / Uber for CCTV Services
+                On-Demand CCTV Installation &amp; Maintenance
               </div>
 
-              <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+              <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
                 Verified CCTV Technicians at Your Door in{' '}
-                <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
                   Minutes.
                 </span>
               </h1>
 
-              <p className="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                Customers request a new CCTV installation or camera repair in
-                their area. Nearby verified technicians get an instant pickup
-                alert, verify the site visit via OTP, and earn{' '}
-                <span className="font-bold text-emerald-300">
+              <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                Customers book an installation or camera repair in their area.
+                Nearby verified technicians get an instant pickup ping, verify
+                the site visit via OTP, and earn{' '}
+                <span className="font-bold text-emerald-700">
                   {formatCurrency(snapshot.config.visitFee)} per visit
                 </span>{' '}
-                — all monitored live in the Admin Panel.
+                — with clean role-based access for Customers, Technicians, and
+                Admin.
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
-                  href="/demo"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-105"
+                  href={customerHref}
+                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
                 >
-                  <Radio className="h-4 w-4" />
-                  Launch Live 3-Way Demo
+                  <Smartphone className="h-4 w-4" />
+                  Book CCTV Technician
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/customer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:border-slate-600 hover:bg-slate-800"
+                  href={demoHref}
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50"
                 >
-                  <Smartphone className="h-4 w-4 text-emerald-400" />
-                  Open Customer App
+                  <Radio className="h-4 w-4 text-indigo-600" />
+                  Admin 3-Way Simulator
                 </Link>
               </div>
             </div>
 
             <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-              <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                <div className="text-xs text-slate-400">Flat Visit Fee</div>
-                <div className="mt-1 flex items-center text-2xl font-extrabold text-emerald-400">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                <div className="text-xs font-medium text-slate-500">
+                  Flat Visit Fee
+                </div>
+                <div className="mt-1 flex items-center text-2xl font-extrabold text-emerald-600">
                   <IndianRupee className="h-5 w-5" />
                   {snapshot.config.visitFee}
                 </div>
@@ -96,22 +118,26 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                <div className="text-xs text-slate-400">Online Techs</div>
-                <div className="mt-1 text-2xl font-extrabold text-white">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                <div className="text-xs font-medium text-slate-500">
+                  Online Techs
+                </div>
+                <div className="mt-1 text-2xl font-extrabold text-slate-900">
                   {onlineTechCount}{' '}
-                  <span className="text-sm font-normal text-slate-500">
+                  <span className="text-sm font-normal text-slate-400">
                     / {snapshot.technicians.length}
                   </span>
                 </div>
-                <div className="mt-1 text-[11px] text-emerald-400">
+                <div className="mt-1 text-[11px] font-medium text-emerald-600">
                   Ready for pickup
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                <div className="text-xs text-slate-400">Active Zones</div>
-                <div className="mt-1 text-2xl font-extrabold text-cyan-300">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                <div className="text-xs font-medium text-slate-500">
+                  Active Zones
+                </div>
+                <div className="mt-1 text-2xl font-extrabold text-sky-600">
                   {snapshot.config.areas.length}
                 </div>
                 <div className="mt-1 text-[11px] text-slate-500">
@@ -119,84 +145,113 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                <div className="text-xs text-slate-400">Completed Visits</div>
-                <div className="mt-1 text-2xl font-extrabold text-white">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                <div className="text-xs font-medium text-slate-500">
+                  Completed Visits
+                </div>
+                <div className="mt-1 text-2xl font-extrabold text-slate-900">
                   {completedCount}
                 </div>
                 <div className="mt-1 text-[11px] text-slate-500">
-                  Live across all panels
+                  OTP verified payouts
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 3 Role Portals */}
+        {/* Role-Based Portals */}
         <section className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
           <Link
-            href="/customer"
-            className="group rounded-2xl border border-slate-800 bg-slate-900/70 p-6 transition hover:border-emerald-500/50 hover:bg-slate-900"
+            href={customerHref}
+            className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow-md"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
-              <Camera className="h-5 w-5" />
+            <div className="flex items-center justify-between">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <Camera className="h-5 w-5" />
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                <Lock className="h-2.5 w-2.5" />
+                Customer Role
+              </span>
             </div>
-            <h2 className="mt-4 text-lg font-bold text-white">
+            <h2 className="mt-4 text-lg font-bold text-slate-900">
               1. Customer Booking App
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
               Select installation or repair, pick your area, view live radar
               matching, get technician ETA, and share 4-digit Visit OTP.
             </p>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 group-hover:translate-x-0.5 transition">
-              Open Customer App <ArrowRight className="h-3.5 w-3.5" />
+            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-emerald-600 group-hover:translate-x-0.5 transition">
+              {session?.role === 'customer' || session?.role === 'admin'
+                ? 'Open Customer App'
+                : 'Sign In as Customer'}{' '}
+              <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </Link>
 
           <Link
-            href="/technician"
-            className="group rounded-2xl border border-slate-800 bg-slate-900/70 p-6 transition hover:border-cyan-500/50 hover:bg-slate-900"
+            href={techHref}
+            className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-sky-300 hover:shadow-md"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
-              <Wrench className="h-5 w-5" />
+            <div className="flex items-center justify-between">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+                <Wrench className="h-5 w-5" />
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-[10px] font-bold text-sky-700">
+                <Lock className="h-2.5 w-2.5" />
+                Partner Role
+              </span>
             </div>
-            <h2 className="mt-4 text-lg font-bold text-white">
+            <h2 className="mt-4 text-lg font-bold text-slate-900">
               2. Technician Partner App
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-              Toggle Online/Offline, receive instant area job pings, pick up
-              orders first-come-first-served, verify OTP & earn{' '}
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+              Toggle Online/Offline, receive area job pings, pick up orders
+              first-come-first-served, verify OTP &amp; earn{' '}
               {formatCurrency(snapshot.config.visitFee)}.
             </p>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-cyan-400 group-hover:translate-x-0.5 transition">
-              Open Technician App <ArrowRight className="h-3.5 w-3.5" />
+            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-sky-600 group-hover:translate-x-0.5 transition">
+              {session?.role === 'technician' || session?.role === 'admin'
+                ? 'Open Technician App'
+                : 'Sign In as Technician'}{' '}
+              <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </Link>
 
           <Link
-            href="/admin"
-            className="group rounded-2xl border border-slate-800 bg-slate-900/70 p-6 transition hover:border-violet-500/50 hover:bg-slate-900"
+            href={adminHref}
+            className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-indigo-300 hover:shadow-md"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/15 text-violet-400">
-              <LayoutDashboard className="h-5 w-5" />
+            <div className="flex items-center justify-between">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                <LayoutDashboard className="h-5 w-5" />
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[10px] font-bold text-indigo-700">
+                <Lock className="h-2.5 w-2.5" />
+                Admin Only
+              </span>
             </div>
-            <h2 className="mt-4 text-lg font-bold text-white">
+            <h2 className="mt-4 text-lg font-bold text-slate-900">
               3. Admin Control Panel
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-              Watch every booking live, manage technician fleet & area
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+              Watch every booking live, manage technician fleet &amp; area
               assignments, onboard new technicians, and adjust the ₹250 fee.
             </p>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-violet-400 group-hover:translate-x-0.5 transition">
-              Open Admin Panel <ArrowRight className="h-3.5 w-3.5" />
+            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-indigo-600 group-hover:translate-x-0.5 transition">
+              {session?.role === 'admin'
+                ? 'Open Admin Panel'
+                : 'Sign In as Admin'}{' '}
+              <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </Link>
         </section>
 
         {/* How it works strip */}
-        <section className="mt-10 rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-            <ShieldCheck className="h-4 w-4 text-emerald-400" />
+        <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+            <ShieldCheck className="h-4 w-4 text-emerald-600" />
             End-to-End Dispatch Flow
           </div>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-4">
@@ -204,7 +259,7 @@ export default function HomePage() {
               {
                 step: '01',
                 title: 'User Requests Visit',
-                desc: 'Customer chooses CCTV install or repair and submits their area & address.',
+                desc: 'Customer signs in, picks CCTV install or repair, and submits area & address.',
               },
               {
                 step: '02',
@@ -224,18 +279,18 @@ export default function HomePage() {
             ].map((item) => (
               <div
                 key={item.step}
-                className="rounded-xl border border-slate-800/80 bg-slate-950/60 p-4"
+                className="rounded-xl border border-slate-200 bg-slate-50/70 p-4"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-emerald-400">
+                  <span className="font-mono text-xs font-bold text-emerald-600">
                     STEP {item.step}
                   </span>
-                  <CheckCircle2 className="h-4 w-4 text-slate-600" />
+                  <CheckCircle2 className="h-4 w-4 text-slate-400" />
                 </div>
-                <h3 className="mt-2 text-sm font-bold text-white">
+                <h3 className="mt-2 text-sm font-bold text-slate-900">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-xs text-slate-400">{item.desc}</p>
+                <p className="mt-1 text-xs text-slate-600">{item.desc}</p>
               </div>
             ))}
           </div>

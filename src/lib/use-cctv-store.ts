@@ -171,8 +171,9 @@ export function useCCTVStore() {
       }
     ): Promise<{ ok: boolean; error?: string; requestId?: string }> => {
       setSyncing(true);
+      const previousSnapshot = snapshotRef.current;
       try {
-        const localResult = localRunner(snapshotRef.current);
+        const localResult = localRunner(previousSnapshot);
         if (localResult.error) {
           return { ok: false, error: localResult.error };
         }
@@ -190,6 +191,10 @@ export function useCCTVStore() {
             error?: string;
             snapshot?: StoreSnapshot;
           };
+          if (res.status === 401 || res.status === 403) {
+            broadcastSnapshot(previousSnapshot);
+            return { ok: false, error: data.error || 'Role access denied.' };
+          }
           if (!res.ok || !data.ok) {
             if (data.snapshot && res.status === 409) {
               // Sync authoritative server conflict state when newer
